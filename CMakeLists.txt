@@ -1,7 +1,12 @@
 cmake_minimum_required(VERSION 3.15)
 
+if(NOT DEFINED ENV{PICO_SDK_PATH})
+    set(ENV{PICO_SDK_PATH} "${CMAKE_CURRENT_LIST_DIR}/pico-sdk")
+endif()
+
 # Include Pico SDK
 include(pico_sdk_import.cmake OPTIONAL)
+set(PICOTOOL_FORCE_FETCH_FROM_GIT ON)
 
 project(my_riscv_os LANGUAGES C ASM CXX)
 
@@ -13,7 +18,7 @@ endif()
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Recursively find all C and Assembly source files in the src/ directory
-file(GLOB_RECURSE SRC_FILES "src/*.c" "src/*.S")
+file(GLOB_RECURSE SRC_FILES "src/*.c")# "src/*.S")
 
 add_executable(os_elf ${SRC_FILES})
 

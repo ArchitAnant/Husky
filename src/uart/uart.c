@@ -90,20 +90,24 @@ void os_uart_printf(const char *fmt, ...){
                 break;
             }
             case 'd': {
-                long long num = va_arg(args, long long);
-                if(num < 0){
+                int num = va_arg(args, int);
+
+                if (num < 0) {
                     os_uart_putc('-');
                     num = -num;
                 }
-                char buf[21];
-                int i = 0;
+
+                char buf[12];
+                int idx = 0;
+
                 do {
-                    buf[i++] = (num % 10) + '0';
+                    buf[idx++] = '0' + (num % 10);
                     num /= 10;
-                } while(num > 0);
-                for(int j = i-1; j >= 0; j--){
-                    os_uart_putc(buf[j]);
-                }
+                } while (num);
+
+                while (idx--)
+                    os_uart_putc(buf[idx]);
+
                 break;
             }
             case 'x': {
