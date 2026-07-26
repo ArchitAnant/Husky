@@ -111,14 +111,14 @@ cd ../..
 mkdir build && cd build
 
 # Configure CMake targeting Pico 2 (RP2350 RISC-V cores)
-cmake -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-riscv -DPICO_GCC_TRIPLE=riscv64-unknown-elf ..
+cmake -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-arm-s ..
 
 # Compile the OS
 make
 ```
 one-line from the root directory:
 ```bash
-make clean && mkdir build && cd build && cmake  -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-riscv -DPICO_GCC_TRIPLE=riscv64-unknown-elf .. && make
+rm -rf build && mkdir build && cd build && cmake -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-arm-s .. && make
 ```
 
 ### 3. Deploy to Hardware

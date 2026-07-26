@@ -18,7 +18,7 @@ endif()
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Recursively find all C and Assembly source files in the src/ directory
-file(GLOB_RECURSE SRC_FILES "src/*.c")# "src/*.S")
+file(GLOB_RECURSE SRC_FILES "src/*.c" "src/*.S")
 
 add_executable(os_elf ${SRC_FILES})
 
